@@ -1,0 +1,33 @@
+experiment:
+  name: crqa_image
+  seed: 42
+  output_dir: outputs/crqa_image
+data:
+  train_csv: data/csv/train_csiq.csv
+  val_csv: data/csv/val_csiq.csv
+  test_csv: data/csv/test_csiq.csv
+  image_size: 224
+  batch_size: 16
+  num_workers: 4
+model:
+  use_repair: true
+  repair_type: realesrgan
+  repair_kwargs:
+    model_name: RealESRGAN_x4plus
+    tile: 0
+    half: true
+    chunk_size: 4
+  spatial_backbone: convnext_tiny
+  use_clip_text: false
+  fusion_dim: 512
+  num_fusion_layers: 4
+  num_heads: 8
+  dropout: 0.3
+train:
+  epochs: 30
+  lr: 1.0e-5
+  weight_decay: 5.0e-3
+  loss:
+    mae_weight: 1.0
+    rank_weight: 0.5
+    plcc_weight: 0.5

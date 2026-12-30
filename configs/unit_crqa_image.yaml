@@ -1,0 +1,54 @@
+experiment:
+  name: crqa_multi_db
+  seed: 42
+  output_dir: outputs/crqa_multi_db
+data:
+  multi_db: true
+  databases:
+    - name: koniq10k
+      csv: data/csv/train_image.csv
+    - name: kadid10k
+      csv: data/csv/train_kadid.csv
+    - name: bid
+      csv: data_test/csv/train_image_bid.csv
+    - name: clive
+      csv: data/csv/train_clive.csv
+  val_datasets:
+    - name: koniq10k
+      csv_path: data/csv/val_image.csv
+    - name: kadid10k
+      csv_path: data/csv/val_kadid.csv
+    - name: bid
+      csv_path: data_test/csv/val_image_bid.csv
+    - name: clive
+      csv_path: data/csv/val_clive.csv
+  test_csv: data_test/csv/test_image.csv
+  joint_validation: true
+  image_size: 224
+  batch_size: 32
+  num_workers: 8
+  sampler: balanced
+  weights: [10073, 10125, 469, 1162]
+model:
+  use_repair: true
+  repair_type: realesrgan
+  repair_kwargs:
+    model_name: RealESRGAN_x4plus
+    tile: 0
+    half: true
+    chunk_size: 4
+  spatial_backbone: convnext_tiny
+  use_clip_text: false
+  fusion_dim: 512
+  num_fusion_layers: 4
+  num_heads: 8
+  dropout: 0.3
+train:
+  epochs: 30
+  lr: 1.0e-5
+  weight_decay: 5.0e-2
+  warmup_epochs: 3
+  loss:
+    mae_weight: 0.2
+    rank_weight: 1.0
+    plcc_weight: 0.5
