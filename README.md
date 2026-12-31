@@ -83,9 +83,3 @@ cite the corresponding publications.
 
 This repository provides an overview of the CR-QA framework,
 environment configurations and dataset acquisition instructions.
-
-The complete implementation, trained model weights and
-image-level prediction results are not publicly available
-at this stage.
-
-Third-party datasets are not redistributed in this repository.
