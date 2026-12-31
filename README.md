@@ -13,7 +13,7 @@ using the links below.
 | LIVE | Synthetic | Joint training and evaluation | [Link](https://live.ece.utexas.edu/research/quality/) |
 | KADID-10k | Synthetic | Joint training and evaluation | [Link](https://database.mmsp-kn.de/kadid-10k-database.html) |
 | KonIQ-10k | Authentic | Joint training and evaluation | [Link](https://database.mmsp-kn.de/koniq-10k-database.html) |
-| BID | Authentic | Joint training and evaluation | [Link](https://www02.smt.ufrj.br/~eduardo/ImageDatabase.htm) |
+| BID | Authentic | Joint training and evaluation | [Link](https://drive.google.com/drive/folders/1Qmtp-Fo1iiQiyf-9uRUpO-YAAM0mcIey?usp=sharing) |
 | CSIQ | Synthetic | Evaluation only | [Link](https://s2.smu.edu/~eclarson/csiq.html) |
 | CLIVE | Authentic | Evaluation only | [Link](https://live.ece.utexas.edu/research/ChallengeDB/index.html) |
 | TID2013 | Synthetic | Cross-dataset evaluation | [Link](https://qualinet.github.io/databases/image/tampere_image_database_tid2013/) |
