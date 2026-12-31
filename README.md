@@ -4,103 +4,26 @@
 
 ## Introduction
 
-CR-QA is a no-reference image quality assessment (NR-IQA)
-framework based on counterfactual image restoration and
-multi-feature fusion.
+CR-QA is a no-reference image quality assessment (NR-IQA) framework
+that integrates counterfactual image restoration, restoration-induced
+differences and semantic consistency to predict perceptual image
+quality without requiring a pristine reference image.
 
-The proposed framework utilizes a pretrained image restoration
-model to generate a counterfactual view of the distorted image.
-By jointly analyzing the original image, restored image,
-restoration-induced differences and semantic consistency,
-CR-QA predicts perceptual image quality without requiring
-a pristine reference image.
+## Model Overview
 
-## Model Architecture
+The CR-QA framework consists of the following main components:
 
-The proposed CR-QA framework consists of five main components.
+- **Real-ESRGAN**: Counterfactual image restoration.
+- **ConvNeXt-Tiny**: Visual feature extraction.
+- **ResNet-18**: Restoration-induced difference encoding.
+- **CLIP ViT-B/32**: Semantic consistency modeling.
+- **Transformer Encoder**: Multi-feature fusion with a learnable quality token.
+- **MLP**: Image quality regression.
 
-### 1. Counterfactual Image Restoration
-
-A pretrained Real-ESRGAN model is employed to generate a
-restored image from the distorted input.
-
-The restoration model remains frozen during quality assessment
-training and provides an auxiliary view for perceptual quality
-prediction.
-
-### 2. Visual Feature Extraction
-
-ConvNeXt-Tiny is used to extract visual features from both
-the original distorted image and its restored counterpart.
-
-The extracted features are projected into a common embedding
-space for subsequent feature fusion.
-
-### 3. Difference Feature Encoding
-
-The absolute pixel-wise difference between the original
-and restored images is computed to capture restoration-induced
-changes.
-
-A ResNet-18-based difference encoder extracts spatial features
-from the difference map, providing complementary information
-about image distortions.
-
-### 4. CLIP-based Semantic Consistency
-
-A frozen CLIP ViT-B/32 model is employed to measure the
-semantic consistency between image representations and
-quality-related textual prompts.
-
-The semantic branch considers three complementary signals:
-
-- Original image-text similarity
-- Restored image-text similarity
-- Signed similarity difference
-
-These signals are projected into a semantic feature token
-through a trainable projection layer.
-
-### 5. Transformer-based Feature Fusion
-
-A learnable quality token is introduced to aggregate
-multi-source visual and semantic features through a
-Transformer encoder.
-
-The input sequence consists of five tokens:
-
-- Learnable quality token
-- Original image feature token
-- Restored image feature token
-- Difference feature token
-- Semantic consistency token
-
-The final quality token is passed through an MLP regression
-head to predict a scalar image quality score.
-
-### Model Configuration
-
-| Component | Configuration |
-|-----------|---------------|
-| Restoration model | Real-ESRGAN |
-| Visual backbone | ConvNeXt-Tiny |
-| Difference encoder | ResNet-18 |
-| Vision-language model | CLIP ViT-B/32 |
-| Fusion module | Transformer Encoder |
-| Embedding dimension | 512 |
-| Transformer layers | 4 |
-| Attention heads | 8 |
-| Feed-forward dimension | 2048 |
-| Dropout | 0.1 |
-| Input resolution | 224 × 224 |
-| Regression head | MLP |
-| Output | Image quality score |
+Further architectural details and experimental settings are
+described in the paper.
 
 ## Environment
-
-The implementation is based on Python 3.10 and PyTorch.
-
-### Requirements
 
 - Python 3.10
 - PyTorch >= 2.1.0
@@ -108,8 +31,6 @@ The implementation is based on Python 3.10 and PyTorch.
 - CUDA-compatible GPU (recommended)
 
 ### Dependencies
-
-The main Python dependencies are listed below.
 
 ```txt
 torch>=2.1.0
@@ -127,54 +48,21 @@ Pillow
 
 ### Installation
 
-Create a Python 3.10 environment using Conda.
-
 ```bash
 conda create -n crqa python=3.10
 conda activate crqa
-```
-
-Install the required dependencies.
-
-```bash
 pip install -r requirements.txt
 ```
 
-Additional dependencies are required for the Real-ESRGAN
-restoration module and the CLIP semantic consistency branch.
+Additional dependencies for Real-ESRGAN and CLIP:
 
 ```bash
 pip install open_clip_torch basicsr realesrgan facexlib
 ```
 
-Please ensure that the installed PyTorch, Torchvision and
-CUDA versions are compatible with your local environment.
-
-## Code and Data Availability
-
-This repository provides selected implementation components
-of the CR-QA framework, model architecture descriptions,
-environment configurations and dataset acquisition instructions.
-
-The original benchmark datasets are maintained by their
-respective providers and are subject to their original
-licensing terms.
-
-The complete experimental pipeline, trained model weights
-and image-level prediction results are not publicly released
-at this stage.
-
-
-
 ## Datasets
 
-The proposed CR-QA framework is evaluated on eight publicly
-available image quality assessment (IQA) datasets.
-
-### Dataset acquisition
-
-Please obtain the datasets from their respective providers
-using the links below.
+CR-QA is evaluated on eight publicly available IQA datasets.
 
 | Dataset | Distortion Type | Usage | Download |
 |---------|-----------------|-------|----------|
@@ -187,29 +75,17 @@ using the links below.
 | TID2013 | Synthetic | Cross-dataset evaluation | [Link](https://qualinet.github.io/databases/image/tampere_image_database_tid2013/) |
 | PIPAL | Perceptual restoration and other distortions | Cross-dataset evaluation | [Link](https://github.com/HaomingCai/PIPAL-dataset) |
 
-### Dataset usage
+All datasets are subject to their respective licenses and terms
+of use. Please obtain them from their original providers and
+cite the corresponding publications.
 
-CR-QA is jointly trained on LIVE, KADID-10k, KonIQ-10k
-and BID. Each of these four datasets is divided into
-training, validation and test subsets using an
-80%/10%/10% split.
+## Code and Data Availability
 
-CSIQ and CLIVE are used exclusively for evaluation.
+This repository provides an overview of the CR-QA framework,
+environment configurations and dataset acquisition instructions.
 
-TID2013 and PIPAL are used for cross-dataset evaluation
-without target-specific training or hyperparameter tuning.
+The complete implementation, trained model weights and
+image-level prediction results are not publicly available
+at this stage.
 
-For PIPAL, the official training partition is used solely
-for evaluation because its subjective quality scores
-are publicly available.
-
-### Copyright and licensing
-
-All datasets remain the property of their respective
-owners and are subject to their original licenses and
-terms of use.
-
-This repository does not redistribute third-party
-dataset images. Users should obtain the datasets directly
-from their respective providers and cite the original
-publications when using them.
+Third-party datasets are not redistributed in this repository.
